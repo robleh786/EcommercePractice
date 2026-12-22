@@ -1,0 +1,26 @@
+﻿# IDE
+.idea/
+*.iml
+
+# Node / React
+node_modules/
+build/
+dist/
+.env
+.env.local
+
+# Java / Spring Boot
+target/
+*.class
+*.jar
+*.war
+.mvn/
+mvnw
+mvnw.cmd
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
