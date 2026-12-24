@@ -21,14 +21,15 @@ public class userController {
 
     private final UserRepository userRepository;
     private final UserService userService;
-
-    public userController(UserRepository userRepository, UserService userService) {
+    private final SecurityContextRepository securityContextRepository;
+    public userController(UserRepository userRepository, UserService userService, SecurityContextRepository securityContextRepository) {
         this.userRepository = userRepository;
         this.userService = userService;
+        this.securityContextRepository = securityContextRepository;
     }
 
     @PostMapping("/addUser")
-    public ResponseEntity<ApiResponse> addUser(@RequestBody RegisterUserRequest user, HttpServletRequest request , HttpServletResponse response, SecurityContextRepository securityContextRepository ){
+    public ResponseEntity<ApiResponse> addUser(@RequestBody RegisterUserRequest user, HttpServletRequest request , HttpServletResponse response ){
         UserDto userDto = userService.addUser(user);
         UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(
                 userDto.getEmail(),
@@ -36,11 +37,11 @@ public class userController {
                 AuthorityUtils.createAuthorityList("ROLE_USER")
 
         );
-        startSession(userDto,request,response,securityContextRepository);
+        startSession(userDto,request,response);
         return ResponseEntity.ok().body( new ApiResponse("the user has been registered ", userDto));
     }
 
-    private void startSession(UserDto user, HttpServletRequest request, HttpServletResponse response,SecurityContextRepository securityContextRepository){
+    private void startSession(UserDto user, HttpServletRequest request, HttpServletResponse response){
         UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(
                 user.getEmail(),
                 null,
@@ -59,9 +60,11 @@ public class userController {
 
 
     @PostMapping("/userLogin")
-    public ResponseEntity<ApiResponse> login (@RequestBody RegisterUserLogin user){
+    public ResponseEntity<ApiResponse> login (@RequestBody RegisterUserLogin user, HttpServletRequest request, HttpServletResponse response){
         UserDto userDto = userService.loginUser(user);
+        startSession(userDto, request, response);
         return ResponseEntity.ok().body( new ApiResponse("the user has logged in ", userDto));
+
     }
 
 
