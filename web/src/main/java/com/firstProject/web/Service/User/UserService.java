@@ -50,6 +50,7 @@ public class UserService {
         UserDto Dto = new UserDto();
         Dto.setEmail(u.getEmail());
         Dto.setUsername(u.getUsername());
+        Dto.setRole(u.getRole());
         return Dto;
 
 
