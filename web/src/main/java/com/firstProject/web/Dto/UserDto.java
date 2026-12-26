@@ -5,6 +5,15 @@ import jakarta.validation.constraints.NotBlank;
 
 public class UserDto {
     private String username;
+    private String role;
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        role = role;
+    }
 
     public UserDto() {
 
@@ -14,9 +23,10 @@ public class UserDto {
         return username;
     }
 
-    public UserDto(String username, String email) {
+    public UserDto(String username, String email,String role) {
         this.username = username;
         this.email = email;
+        this.role = role;
     }
 
     public void setUsername(String username) {

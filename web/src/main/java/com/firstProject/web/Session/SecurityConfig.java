@@ -2,6 +2,7 @@ package com.firstProject.web.Session;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.web.SecurityFilterChain;
@@ -18,8 +19,10 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable()) // Fixed the typo 'crsf' to 'csrf'
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/user/addUser", "/api/user/userLogin").permitAll()
-                        .requestMatchers("/api/products/**", "/api/images/**").permitAll()
+                        .requestMatchers("/error").permitAll()
+                        .requestMatchers( "/api/user/addUser", "/api/user/userLogin").permitAll()
+                        .requestMatchers(HttpMethod.GET,"/api/products/**", "/api/images/**").permitAll()
+                        .requestMatchers("/api/products/**", "/api/images/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
                 .logout(logout -> logout

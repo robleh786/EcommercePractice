@@ -47,6 +47,7 @@ public class userController {
                 null,
                 AuthorityUtils.createAuthorityList(("ROLE_USER"))
         );
+        AuthorityUtils.createAuthorityList("ROLE"+ user.getRole());
         request.getSession(true);
         request.changeSessionId();
 

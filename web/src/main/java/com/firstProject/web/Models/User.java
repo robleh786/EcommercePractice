@@ -6,7 +6,7 @@ import org.springframework.data.annotation.Id;
 import java.time.LocalDate;
 
 public class User {
-    public User(String username, boolean isLocked, Integer failedAttempts, String email, String id, String password, LocalDate dateOfBirth, boolean acceptedTerms) {
+    public User(String username, boolean isLocked, Integer failedAttempts,String role ,String email, String id, String password, LocalDate dateOfBirth, boolean acceptedTerms) {
         this.username = username;
         this.isLocked = isLocked;
         this.failedAttempts = failedAttempts;
@@ -15,11 +15,16 @@ public class User {
         this.password = password;
         this.dateOfBirth = dateOfBirth;
         this.acceptedTerms = acceptedTerms;
+        this.role = role;
     }
     @NotBlank(message = "Username is required")
     @Size(min = 3, max = 30, message = "Username must be 3 to 30 characters")
     @Pattern(regexp = "^[a-zA-Z0-9_]+$", message = "Only letters, numbers and underscores")
     private String username;
+    private String role = "CUSTOMER";
+
+    public String getRole() { return role; }
+    public void setRole(String role) { this.role = role; }
 
     private boolean isLocked;
 
