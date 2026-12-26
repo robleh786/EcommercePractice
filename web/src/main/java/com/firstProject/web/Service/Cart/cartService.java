@@ -3,13 +3,11 @@ package com.firstProject.web.Service.Cart;
 import com.firstProject.web.Models.Cart;
 import com.firstProject.web.Models.Product;
 import com.firstProject.web.Repository.CartRepository;
-import com.firstProject.web.Response.ApiResponse;
-import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
 
-import javax.swing.text.html.Option;
 import java.util.List;
 import java.util.Optional;
-
+@Service
 public class cartService {
 
     private final CartRepository cartRepository;

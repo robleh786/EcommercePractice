@@ -12,7 +12,7 @@ public class UserDto {
     }
 
     public void setRole(String role) {
-        role = role;
+        this.role = role;
     }
 
     public UserDto() {
