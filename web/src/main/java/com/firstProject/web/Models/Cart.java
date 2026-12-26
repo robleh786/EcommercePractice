@@ -25,7 +25,7 @@ public class Cart {
         return items;
     }
 
-    public Cart(String userId, List<CartItem> items) {
+    public Cart(String userId) {
         this.userId = userId;
         this.items = items;
     }
@@ -35,7 +35,27 @@ public class Cart {
     }
 
 
-    public class CartItem {
+    public static class CartItem {
+
+        public CartItem(String id, int i) {
+        }
+
+        public String getProductId() {
+            return productId;
+        }
+
+        public int getQuantity() {
+            return quantity;
+        }
+
+        public void setQuantity(int quantity) {
+            this.quantity = quantity;
+        }
+
+        public void setProductId(String productId) {
+            this.productId = productId;
+        }
+
         private String productId;
         private int quantity;
     }
