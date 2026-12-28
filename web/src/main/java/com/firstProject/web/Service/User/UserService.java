@@ -51,6 +51,7 @@ public class UserService {
         Dto.setEmail(u.getEmail());
         Dto.setUsername(u.getUsername());
         Dto.setRole(u.getRole());
+        Dto.setId(u.getId());
         return Dto;
 
 
