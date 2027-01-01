@@ -2,10 +2,17 @@ package com.firstProject.web.Dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import org.springframework.data.annotation.Id;
 
 public class UserDto {
     private String username;
     private String role;
+    @Id
+    private String id;
+
+    public void setId(String id) {
+        this.id = id;
+    }
 
     public String getRole() {
         return role;
@@ -44,4 +51,9 @@ public class UserDto {
     @NotBlank(message = "Email is required")
     @Email(message = "Enter a valid email address")
     private String email;;
+
+    public String getId() {
+        return id;
+    }
+
 }

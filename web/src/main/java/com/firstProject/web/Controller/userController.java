@@ -43,7 +43,7 @@ public class userController {
 
     private void startSession(UserDto user, HttpServletRequest request, HttpServletResponse response){
         UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(
-                user.getEmail(),
+                user,
                 null,
                 AuthorityUtils.createAuthorityList(("ROLE_USER"))
         );
