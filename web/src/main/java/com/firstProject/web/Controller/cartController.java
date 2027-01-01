@@ -12,10 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.context.SecurityContextRepository;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/cart")
@@ -32,7 +29,6 @@ public class cartController {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         UserDto userDto = (UserDto) authentication.getPrincipal();
         String userId = userDto.getId();
-
         try {
             Cart userCart = cartService.getOrAddCart(userId);
             Cart updated = cartService.addToCart(product, userCart);
@@ -45,5 +41,26 @@ public class cartController {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(new ApiResponse("Could not add to cart", null));
         }
+    }
+    @DeleteMapping("/remove" )
+    public ResponseEntity<ApiResponse> removingCart(@RequestBody Product product){
+        if(product == null){
+            log.warn("Invalid add-to-cart request: {}","product is not available");
+            return ResponseEntity.badRequest().body(new ApiResponse("product is not there", null));
+        }
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        UserDto userDto = (UserDto) authentication.getPrincipal();
+        Cart cart = cartService.getOrAddCart(userDto.getId());
+        try {
+            Cart removed = cartService.removeFromCart(cart,product);
+            return ResponseEntity.ok().body( new ApiResponse("the product has been removed",removed));
+
+        } catch (Exception e) {
+            log.warn("there has been an error",e.getMessage());
+            return ResponseEntity.internalServerError().body(new ApiResponse("could not serve product",null));
+        }
+
+
     }
 }

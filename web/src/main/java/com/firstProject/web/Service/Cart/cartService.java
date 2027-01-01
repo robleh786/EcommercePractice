@@ -59,4 +59,42 @@ public class cartService implements iCartService {
         }
     }
 
+    public Cart removeFromCart(Cart cart, Product product){
+        if(cart==null || product==null){
+            cartLogger.warn("variables cart or product were not given to be processed");
+        }
+        List<Cart.CartItem> items = cart.getItems();
+        Cart.CartItem temp = null;
+        for(Cart.CartItem item: items){
+            if(item.getProductId()== product.getId()){
+                temp = item;
+                break;
+            }
+
+        }
+        if(temp==null){
+            cartLogger.warn("product could not be found in users cart");
+            throw new ResourceNotFoundException("could not find cart or product");
+        }
+        if(temp.getQuantity() <=1){
+            cart.getItems().remove(temp);
+        }
+        else{
+            temp.setQuantity(temp.getQuantity()-1);
+        }
+        Cart removed = cartRepository.save(cart);
+        return removed;
+
+    }
+    public Cart RemoveALlOfAnItem(Cart cart ,Product product){
+        if(cart==null || product==null){
+            cartLogger.warn("variables cart or product were not given to be processed");
+        }
+        cart.getItems().removeIf(item -> item.getProductId().equals(product.getId()));
+        Cart removed = cartRepository.save(cart);
+        return removed;
+
+
+    }
+
 }
